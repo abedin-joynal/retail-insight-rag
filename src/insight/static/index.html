@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Insight</title>
+<style>
+  :root { color-scheme: light dark; --line: light-dark(#d5d9d4, #3b423d); --accent: light-dark(#17633f, #7fd3a6); --muted: light-dark(#59625b, #a3ada5); }
+  * { box-sizing: border-box; }
+  body { font: 16px/1.55 system-ui, "Noto Sans Bengali", sans-serif; max-width: 760px; margin: 0 auto; padding: 40px 16px; background: light-dark(#fbfcfa, #171b18); color: light-dark(#1b211d, #e8ede9); }
+  h1 { font-size: 26px; margin: 0 0 24px; }
+  form { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  label { font-size: 14px; color: var(--muted); grid-column: 1 / -1; }
+  input, select, button { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: inherit; min-width: 0; }
+  select { grid-column: 1 / -1; background: light-dark(#fff, #20261f); }
+  button { cursor: pointer; }
+  form button { background: var(--accent); color: light-dark(#fff, #10231a); border-color: transparent; }
+  button:disabled { opacity: .6; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 32px; }
+  #examples button { font-size: 14px; padding: 6px 10px; text-align: left; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); text-align: left; }
+  th { font-size: 14px; color: var(--muted); }
+  .num { text-align: right; }
+  details { margin-top: 16px; } pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+  .meta { color: var(--muted); font-size: 14px; }
+</style>
+<h1>Ask about your shop</h1>
+<form id="form">
+  <label for="shop">Demo shop</label>
+  <select id="shop"><option value="demo-dhaka">Dhanmondi Daily Mart</option><option value="demo-chittagong">Agrabad Super Shop</option></select>
+  <label for="q">Question, in English or Bangla</label>
+  <input id="q" required minlength="2" maxlength="500" autocomplete="off">
+  <button id="go">Ask</button>
+</form>
+<div id="examples"></div>
+<main id="out" aria-live="polite"></main>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+for (const q of ["Which products will run out within 7 days?", "গত ৭ দিনে মোট বিক্রি কত টাকা?", "How many days do customers have to return an item?"]) {
+  const b = el("button", q); b.type = "button";
+  b.onclick = () => { $("q").value = q; $("form").requestSubmit(); };
+  $("examples").append(b);
+}
+function table(d) {
+  const t = el("table"), head = el("tr");
+  const numeric = d.columns.map((_, i) => d.rows.every(r => r[i] === null || typeof r[i] === "number"));
+  d.columns.forEach((c, i) => head.append(el("th", c.replaceAll("_", " "), numeric[i] ? "num" : "")));
+  t.append(head);
+  for (const r of d.rows) { const tr = el("tr"); r.forEach((v, i) => tr.append(el("td", typeof v === "number" ? v.toLocaleString("en-IN") : v ?? "–", numeric[i] ? "num" : ""))); t.append(tr); }
+  const wrap = el("div", null, "scroll"); wrap.append(t); return wrap;
+}
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  if ($("go").disabled) return;
+  const out = $("out"); $("go").disabled = true; out.replaceChildren(el("p", "Working on it…", "meta"));
+  try {
+    const r = await fetch("/v1/ask", { method: "POST", headers: { "Content-Type": "application/json", "X-API-Key": $("shop").value }, body: JSON.stringify({ question: $("q").value }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "The question could not be processed.");
+    out.replaceChildren(el("p", d.text));
+    if (d.kind === "data") {
+      out.append(d.rows.length ? table(d) : el("p", "No matching records."));
+      if (d.truncated) out.append(el("p", `Showing the first ${d.rows.length} rows.`, "meta"));
+      const s = el("details"); s.append(el("summary", "SQL used"), el("pre", d.sql)); out.append(s);
+    }
+    for (const x of d.sources) { const s = el("details"); s.append(el("summary", `Source: ${x.title}`), el("pre", x.text)); out.append(s); }
+    out.append(el("p", `${(d.metrics.latency_ms / 1000).toFixed(1)} s · ${d.metrics.input_tokens + d.metrics.output_tokens} tokens`, "meta"));
+  } catch (err) { out.replaceChildren(el("p", err.message)); }
+  finally { $("go").disabled = false; }
+};
+</script>
+</html>
