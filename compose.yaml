@@ -1,0 +1,54 @@
+x-app: &app
+  build: .
+  image: retail-insight-rag
+  environment: &env
+    READER_DATABASE_URL: postgresql://insight_reader:${READER_PASSWORD:?copy .env.example to .env}@db/insight
+    AUTH_DATABASE_URL: postgresql://insight_auth:${AUTH_PASSWORD:?copy .env.example to .env}@db/insight
+    LLM_MODEL: ${LLM_MODEL:-ollama:qwen3:8b}
+    OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+  volumes: [app-data:/data]
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: insight
+      POSTGRES_USER: insight_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env}
+    volumes: [db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: pg_isready -U insight_owner -d insight -h 127.0.0.1
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  seed:
+    <<: *app
+    command: insight-seed
+    environment:
+      <<: *env
+      # Only this one-off job gets owner access.
+      OWNER_DATABASE_URL: postgresql://insight_owner:${POSTGRES_PASSWORD}@db/insight
+      READER_PASSWORD: ${READER_PASSWORD}
+      AUTH_PASSWORD: ${AUTH_PASSWORD}
+    depends_on:
+      db: { condition: service_healthy }
+
+  api:
+    <<: *app
+    environment:
+      <<: *env
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports: ["127.0.0.1:8000:8000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on:
+      seed: { condition: service_completed_successfully }
+    healthcheck:
+      test: python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+volumes:
+  db-data:
+  app-data:
