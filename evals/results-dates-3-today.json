@@ -1,0 +1,419 @@
+{
+  "summary": {
+    "model": "ollama:qwen3:8b",
+    "split": "dates",
+    "date": "2026-12-24",
+    "overall": {
+      "passed": 20,
+      "total": 28
+    },
+    "by_kind": {
+      "data": {
+        "passed": 20,
+        "total": 28
+      },
+      "documents": {
+        "passed": 0,
+        "total": 0
+      },
+      "no_answer": {
+        "passed": 0,
+        "total": 0
+      }
+    },
+    "by_group": {
+      "date": {
+        "passed": 16,
+        "total": 22
+      },
+      "convention": {
+        "passed": 0,
+        "total": 2
+      },
+      "no_date": {
+        "passed": 4,
+        "total": 4
+      }
+    },
+    "by_language": {
+      "en": {
+        "passed": 0,
+        "total": 0
+      },
+      "bn": {
+        "passed": 20,
+        "total": 28
+      }
+    },
+    "bangla_date_hints": false,
+    "median_latency_ms": 24492,
+    "max_latency_ms": 57075,
+    "repaired": 0
+  },
+  "results": [
+    {
+      "id": "dates-01",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 16937,
+      "input_tokens": 938,
+      "output_tokens": 116,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-02",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 17407,
+      "input_tokens": 928,
+      "output_tokens": 92,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-03",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": false,
+      "reason": "wrong rows from: SELECT SUM(quantity * unit_price) AS revenue FROM sales WHERE sold_on = CURRENT_DATE - INTERVAL '1 DAY'",
+      "latency_ms": 20155,
+      "input_tokens": 941,
+      "output_tokens": 118,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-04",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 21632,
+      "input_tokens": 943,
+      "output_tokens": 122,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-05",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 25195,
+      "input_tokens": 938,
+      "output_tokens": 133,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-06",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 35606,
+      "input_tokens": 951,
+      "output_tokens": 181,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-07",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 31552,
+      "input_tokens": 947,
+      "output_tokens": 171,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-08",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": false,
+      "reason": "wrong rows from: SELECT SUM(quantity * unit_price) AS total_revenue FROM sales WHERE sold_on > CURRENT_DATE - INTERVAL '1 MONTH'",
+      "latency_ms": 29000,
+      "input_tokens": 944,
+      "output_tokens": 153,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-09",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": false,
+      "reason": "wrong rows from: SELECT SUM(s.quantity) AS liters_sold FROM sales AS s JOIN products AS p ON s.product_id = p.id WHERE p.name = 'Liquid Milk 1L' AND s.sold_on > DATE_TRUNC('MONTH', CURRENT_DATE) - INTERVAL '1 MONTH' AND s.sold_on <= CURRENT_DATE",
+      "latency_ms": 33029,
+      "input_tokens": 948,
+      "output_tokens": 173,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-10",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 25818,
+      "input_tokens": 955,
+      "output_tokens": 152,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-11",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 20294,
+      "input_tokens": 941,
+      "output_tokens": 136,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-12",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 20636,
+      "input_tokens": 954,
+      "output_tokens": 126,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-13",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 22824,
+      "input_tokens": 940,
+      "output_tokens": 153,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-14",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 26298,
+      "input_tokens": 949,
+      "output_tokens": 190,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-15",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 21302,
+      "input_tokens": 946,
+      "output_tokens": 130,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-16",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 31343,
+      "input_tokens": 952,
+      "output_tokens": 189,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-17",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 21215,
+      "input_tokens": 944,
+      "output_tokens": 131,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-18",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 30531,
+      "input_tokens": 958,
+      "output_tokens": 162,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-19",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": false,
+      "reason": "wrong rows from: SELECT CASE WHEN sold_on = CURRENT_DATE THEN 'Today' WHEN sold_on = CURRENT_DATE - INTERVAL '1 DAY' THEN 'Yesterday' END AS date_label, SUM(quantity) AS units_sold, SUM(quantity * unit_price) AS revenue FROM sales WHERE sold_on IN (CURRENT_DATE, CURRENT_DATE - INTERVAL '1 DAY') GROUP BY date_label",
+      "latency_ms": 27124,
+      "input_tokens": 945,
+      "output_tokens": 184,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-20",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": false,
+      "reason": "wrong rows from: SELECT sold_on, SUM(quantity) AS units_sold FROM sales WHERE sold_on > CURRENT_DATE - 5 GROUP BY sold_on ORDER BY sold_on DESC",
+      "latency_ms": 22875,
+      "input_tokens": 943,
+      "output_tokens": 144,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-21",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": false,
+      "reason": "wrong rows from: SELECT SUM(quantity * unit_price) AS cash_revenue FROM sales WHERE payment_method = 'cash' AND sold_on > CURRENT_DATE - INTERVAL '1 MONTH'",
+      "latency_ms": 16540,
+      "input_tokens": 934,
+      "output_tokens": 118,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-22",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 27477,
+      "input_tokens": 941,
+      "output_tokens": 156,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-23",
+      "group": "convention",
+      "expect": "data",
+      "language": "bn",
+      "passed": false,
+      "reason": "wrong rows from: SELECT SUM(s.quantity * s.unit_price) AS total_revenue FROM sales AS s JOIN products AS p ON s.product_id = p.id WHERE s.sold_on > CURRENT_DATE - INTERVAL '7 DAYS' AND s.sold_on <= CURRENT_DATE",
+      "latency_ms": 26190,
+      "input_tokens": 938,
+      "output_tokens": 152,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-24",
+      "group": "convention",
+      "expect": "data",
+      "language": "bn",
+      "passed": false,
+      "reason": "wrong rows from: SELECT SUM(quantity * unit_price) AS total_revenue FROM sales WHERE sold_on > CURRENT_DATE - INTERVAL '7 DAYS' AND product_id IN (SELECT id FROM products WHERE name = 'Bath Soap' OR name = 'Biscuits' OR name = 'Black Tea 400g' OR name = 'Butter 200g' OR name = 'Chanachur 300g' OR name = 'Detergent 1kg' OR name = 'Dishwashing Liquid' OR name = 'Drinking Water 2L' OR name = 'Liquid Milk 1L' OR name = 'Mango Juice 1L' OR name = 'Miniket Rice 5kg' OR name = 'Potato Chips' OR name = 'Red Lentils 1kg' OR name = 'Salt 1kg' OR name = 'Soybean Oil 1L' OR name = 'Sugar 1kg' OR name = 'Toothpaste' OR name = 'Yogurt 500g')",
+      "latency_ms": 57075,
+      "input_tokens": 938,
+      "output_tokens": 294,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-25",
+      "group": "no_date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 24087,
+      "input_tokens": 935,
+      "output_tokens": 108,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-26",
+      "group": "no_date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 21685,
+      "input_tokens": 947,
+      "output_tokens": 108,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-27",
+      "group": "no_date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 24896,
+      "input_tokens": 922,
+      "output_tokens": 129,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-28",
+      "group": "no_date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 19980,
+      "input_tokens": 923,
+      "output_tokens": 128,
+      "cost_usd": null,
+      "repaired": false
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+{
+  "summary": {
+    "model": "ollama:qwen3:8b",
+    "split": "dates",
+    "date": "2026-12-24",
+    "overall": {
+      "passed": 26,
+      "total": 28
+    },
+    "by_kind": {
+      "data": {
+        "passed": 26,
+        "total": 28
+      },
+      "documents": {
+        "passed": 0,
+        "total": 0
+      },
+      "no_answer": {
+        "passed": 0,
+        "total": 0
+      }
+    },
+    "by_group": {
+      "date": {
+        "passed": 20,
+        "total": 22
+      },
+      "convention": {
+        "passed": 2,
+        "total": 2
+      },
+      "no_date": {
+        "passed": 4,
+        "total": 4
+      }
+    },
+    "by_language": {
+      "en": {
+        "passed": 0,
+        "total": 0
+      },
+      "bn": {
+        "passed": 26,
+        "total": 28
+      }
+    },
+    "bangla_date_hints": true,
+    "median_latency_ms": 24276,
+    "max_latency_ms": 38307,
+    "repaired": 0
+  },
+  "results": [
+    {
+      "id": "dates-01",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 33069,
+      "input_tokens": 987,
+      "output_tokens": 131,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-02",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 18540,
+      "input_tokens": 977,
+      "output_tokens": 96,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-03",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 25167,
+      "input_tokens": 993,
+      "output_tokens": 130,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-04",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 20627,
+      "input_tokens": 997,
+      "output_tokens": 119,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-05",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 21823,
+      "input_tokens": 992,
+      "output_tokens": 144,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-06",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 24072,
+      "input_tokens": 1009,
+      "output_tokens": 166,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-07",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 21655,
+      "input_tokens": 998,
+      "output_tokens": 155,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-08",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 28771,
+      "input_tokens": 995,
+      "output_tokens": 145,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-09",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 34842,
+      "input_tokens": 999,
+      "output_tokens": 165,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-10",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 34722,
+      "input_tokens": 1006,
+      "output_tokens": 162,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-11",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 27609,
+      "input_tokens": 997,
+      "output_tokens": 143,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-12",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 24933,
+      "input_tokens": 1003,
+      "output_tokens": 128,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-13",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 32484,
+      "input_tokens": 996,
+      "output_tokens": 137,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-14",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 24481,
+      "input_tokens": 1014,
+      "output_tokens": 149,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-15",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 16521,
+      "input_tokens": 1004,
+      "output_tokens": 118,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-16",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 23593,
+      "input_tokens": 1025,
+      "output_tokens": 160,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-17",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 19524,
+      "input_tokens": 1000,
+      "output_tokens": 134,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-18",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 24030,
+      "input_tokens": 1015,
+      "output_tokens": 170,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-19",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": false,
+      "reason": "wrong rows from: SELECT products.name, SUM(CASE WHEN sold_on BETWEEN CAST('2026-12-23' AS DATE) AND CAST('2026-12-23' AS DATE) THEN quantity ELSE 0 END) AS yesterday_sales, SUM(CASE WHEN sold_on BETWEEN CAST('2026-12-24' AS DATE) AND CAST('2026-12-24' AS DATE) THEN quantity ELSE 0 END) AS today_sales FROM sales JOIN products ON sales.product_id = products.id WHERE sold_on BETWEEN CAST('2026-12-23' AS DATE) AND CAST('2026-12-24' AS DATE) GROUP BY products.name",
+      "latency_ms": 38307,
+      "input_tokens": 1030,
+      "output_tokens": 273,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-20",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": false,
+      "reason": "wrong rows from: SELECT sold_on, SUM(quantity) AS units_sold FROM sales WHERE sold_on BETWEEN CAST('2026-12-20' AS DATE) AND CAST('2026-12-24' AS DATE) GROUP BY sold_on ORDER BY sold_on",
+      "latency_ms": 30273,
+      "input_tokens": 998,
+      "output_tokens": 144,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-21",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 31191,
+      "input_tokens": 985,
+      "output_tokens": 164,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-22",
+      "group": "date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 27136,
+      "input_tokens": 990,
+      "output_tokens": 163,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-23",
+      "group": "convention",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 23241,
+      "input_tokens": 992,
+      "output_tokens": 131,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-24",
+      "group": "convention",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 25520,
+      "input_tokens": 992,
+      "output_tokens": 141,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-25",
+      "group": "no_date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 18212,
+      "input_tokens": 935,
+      "output_tokens": 108,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-26",
+      "group": "no_date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 22657,
+      "input_tokens": 947,
+      "output_tokens": 108,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-27",
+      "group": "no_date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 23571,
+      "input_tokens": 922,
+      "output_tokens": 129,
+      "cost_usd": null,
+      "repaired": false
+    },
+    {
+      "id": "dates-28",
+      "group": "no_date",
+      "expect": "data",
+      "language": "bn",
+      "passed": true,
+      "reason": "",
+      "latency_ms": 21327,
+      "input_tokens": 923,
+      "output_tokens": 128,
+      "cost_usd": null,
+      "repaired": false
+    }
+  ]
+}
